@@ -1,0 +1,45 @@
+{
+  "name": "Mareks Woodside",
+  "affiliation": "Undergraduate at Carnegie Mellon University",
+  "about": "I work with Lawrence Jang in Ruslan Salakhutdinov’s lab on evaluating AI agents that use computers and phones.",
+  "photo": "profile.jpg",
+  "email": "",
+  "cv": "",
+  "links": {
+    "GitHub": "https://github.com/mareks-w",
+    "LinkedIn": "https://www.linkedin.com/in/mareks8/",
+    "X": "https://x.com/mareks_woodside",
+    "Google Scholar": ""
+  },
+  "news": [
+    {
+      "date": "2026-10-27",
+      "text": "We released [Odysseys2](https://odysseysbench.com/v2/), a benchmark for web agents on long tasks, with Browser Use."
+    },
+    {
+      "date": "2026-06-08",
+      "text": "We released [iOSWorld](https://iosworld.io/), a benchmark for phone agents. I shared a few thoughts [on LinkedIn](https://www.linkedin.com/posts/mareks8_excited-to-share-iosworld-a-project-i-worked-activity-7473415547716579328-qqcX)."
+    }
+  ],
+  "publications": [
+    {
+      "title": "iOSWorld: A Realistic iOS Environment for Benchmarking Phone Agents with Personalized User Identity and Memory",
+      "authors": "Lawrence Keunho Jang, Mareks Woodside, Geronimo Carom, Andrew Keunwoo Jang, Jing Yu Koh, and Ruslan Salakhutdinov",
+      "venue": "COLM 2026",
+      "links": {
+        "Paper": "https://proceedings.colm.cc/paper_files/paper/2026/file/3d8f7945cd7f4446cb05a390d4c00558-Paper-Conference.pdf",
+        "arXiv": "https://arxiv.org/abs/2606.09764",
+        "Project": "https://iosworld.io/"
+      }
+    }
+  ],
+  "external_writing": [
+    {
+      "title": "Odysseys2: A Long-Horizon Web Agent Benchmark",
+      "url": "https://browser-use.com/posts/odysseys2-long-horizon-web-agent-benchmark",
+      "summary": "A co-authored write-up on designing and evaluating a benchmark for long web tasks.",
+      "date": "2026-10-27",
+      "topic": "Browser Use"
+    }
+  ]
+}

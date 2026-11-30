@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="$description">
+  <meta name="color-scheme" content="light dark">
+  <title>$title</title>
+  <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
+  <script src="${root}assets/theme.js"></script>
+  <link rel="stylesheet" href="${root}assets/style.css">
+  <script src="${root}assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="top" class="frame site-header">
+    <nav aria-label="Main navigation">
+      <a href="${root}index.html">Home</a>$news_nav
+      <a href="${home}#publications">Publications</a>
+      <a href="${home}#writing">Writing</a>$cv_nav
+    </nav>
+    <button class="theme-toggle" type="button" hidden>Dark mode</button>
+  </header>
+  $main
+  <footer class="site-footer frame">
+    <span>$name</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>

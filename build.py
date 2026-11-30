@@ -1,0 +1,216 @@
+"""Build the research site from the profile and Markdown posts."""
+
+import json
+import re
+from datetime import date
+from html import escape
+from pathlib import Path
+from string import Template
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parent
+CONTENT = ROOT / "content"
+OUTPUT = ROOT / "docs"
+LAYOUT = Template((ROOT / "templates/layout.html").read_text(encoding="utf-8"))
+HOME = Template((ROOT / "templates/home.html").read_text(encoding="utf-8"))
+
+INLINE = re.compile(r"`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\(([^\s)]+)\)")
+
+
+def web_url(value):
+    parts = urlsplit(value)
+    if parts.scheme not in {"http", "https"} or not parts.netloc:
+        raise ValueError(f"Use a full http or https URL for {value!r}")
+    return escape(value)
+
+
+def inline(text):
+    chunks = []
+    end = 0
+    for match in INLINE.finditer(text):
+        chunks.append(escape(text[end:match.start()]))
+        code, bold, italic, label, url = match.groups()
+        if code is not None:
+            chunks.append(f"<code>{escape(code)}</code>")
+        elif bold is not None:
+            chunks.append(f"<strong>{escape(bold)}</strong>")
+        elif italic is not None:
+            chunks.append(f"<em>{escape(italic)}</em>")
+        else:
+            chunks.append(f'<a href="{web_url(url)}">{escape(label)}</a>')
+        end = match.end()
+    chunks.append(escape(text[end:]))
+    return "".join(chunks)
+
+
+def markdown(text):
+    blocks = []
+    for block in re.split(r"\n[ \t]*\n", text.strip()):
+        lines = block.splitlines()
+        if len(lines) == 1 and lines[0].startswith(("## ", "### ")):
+            hashes, heading = lines[0].split(" ", 1)
+            level = len(hashes)
+            blocks.append(f"<h{level}>{inline(heading)}</h{level}>")
+        elif all(line.startswith("- ") for line in lines):
+            items = "".join(f"<li>{inline(line[2:])}</li>" for line in lines)
+            blocks.append(f"<ul>{items}</ul>")
+        else:
+            blocks.append(f'<p>{inline(" ".join(lines))}</p>')
+    return "\n".join(blocks)
+
+
+def read_post(path):
+    first, header, body = path.read_text(encoding="utf-8").split("---\n", 2)
+    if first or not body.strip():
+        raise ValueError(f"Expected a header and body in {path.name}")
+    values = dict(line.split(":", 1) for line in header.splitlines())
+    values = {key.strip(): value.strip() for key, value in values.items()}
+    if any(not values.get(field) for field in ("title", "topic", "summary")):
+        raise ValueError(f"Add a title, topic, and summary to {path.name}")
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", path.stem):
+        raise ValueError(f"Use lowercase letters, digits, and hyphens in {path.name}")
+    values["slug"] = path.stem
+    values["date"] = date.fromisoformat(values["date"]) if values.get("date") else None
+    values["sample"] = values.get("sample", "").lower() == "true"
+    if not values["sample"] and values["date"] is None:
+        raise ValueError(f"Add a date to {path.name}")
+    values["html"] = markdown(body)
+    return values
+
+
+def metadata(post):
+    pieces = [escape(post["topic"])]
+    if post["sample"]:
+        pieces.append("Sample post")
+    if post["date"]:
+        day = post["date"]
+        pieces.append(date_label(day))
+    return '<p class="meta">' + '<span aria-hidden="true">·</span>'.join(
+        f"<span>{piece}</span>" for piece in pieces
+    ) + "</p>"
+
+
+def date_label(day):
+    return f'<time datetime="{day.isoformat()}">{day.strftime("%b")} {day.day}, {day.year}</time>'
+
+
+def post_row(post):
+    url = web_url(post["url"]) if post.get("url") else f'posts/{post["slug"]}.html'
+    return f"""
+    <article class="post entry">
+      <h3><a href="{url}">{escape(post["title"])}</a></h3>
+      <p>{escape(post["summary"])}</p>
+      {metadata(post)}
+    </article>"""
+
+
+def link_row(links):
+    return "".join(f'<a href="{web_url(url)}">{escape(label)}</a>' for label, url in links.items() if url)
+
+
+def publication_row(paper):
+    return f"""
+    <article class="publication">
+      <h3>{escape(paper["title"])}</h3>
+      <p>{escape(paper["authors"])}</p>
+      <p class="meta">{escape(paper["venue"])}</p>
+      <div class="item-links">{link_row(paper["links"])}</div>
+    </article>"""
+
+
+def news_section(items):
+    if not items:
+        return ""
+    rows = []
+    for item in sorted(items, key=lambda entry: entry["date"], reverse=True):
+        day = date_label(date.fromisoformat(item["date"]))
+        rows.append(f'<li>{day}<span>{inline(item["text"])}</span></li>')
+    return f"""
+  <section id="news" class="section" aria-labelledby="news-title" data-section>
+    <h2 id="news-title" class="section-heading">News</h2>
+    <ul class="news-list">{"".join(rows)}</ul>
+  </section>"""
+
+
+def portrait(site):
+    photo = site.get("photo", "")
+    if not photo:
+        return """
+    <div class="portrait portrait-placeholder" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="currentColor">
+        <circle cx="24" cy="17" r="7"/>
+        <path d="M10 37a14 14 0 0 1 28 0v2H10z"/>
+      </svg>
+    </div>"""
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+\.(?:avif|jpe?g|png|webp)", photo):
+        raise ValueError("Use a local portrait filename such as profile.jpg")
+    if not (OUTPUT / "assets" / photo).is_file():
+        raise ValueError(f"Put {photo!r} in dist/assets before building")
+    return f'\n    <img class="portrait" src="assets/{photo}" alt="Portrait of {escape(site["name"])}" width="140" height="157">'
+
+
+def profile_links(site):
+    email = f'<a href="mailto:{escape(site["email"])}">Email</a>' if site.get("email") else ""
+    items = email + link_row(site.get("links", {}))
+    return f'<div class="profile-links">{items}</div>' if items else ""
+
+
+def page(site, main, title, description, root=""):
+    home = f"{root}index.html" if root else ""
+    cv = site.get("cv")
+    cv_url = web_url(cv) if cv else ""
+    return LAYOUT.substitute(
+        name=escape(site["name"]), main=main, root=root, home=home,
+        news_nav=f'\n      <a href="{home}#news">News</a>' if site.get("news") else "",
+        cv_nav=f'\n      <a href="{cv_url}">CV</a>' if cv_url else "",
+        title=escape(title), description=escape(description),
+    )
+
+
+def build():
+    site = json.loads((CONTENT / "site.json").read_text(encoding="utf-8"))
+    posts = [read_post(path) for path in sorted((CONTENT / "posts").glob("*.md"))]
+    posts = [post for post in posts if not post["sample"]]
+    posts_folder = OUTPUT / "posts"
+    posts_folder.mkdir(parents=True, exist_ok=True)
+    generated = set()
+    for post in posts:
+        main = f"""
+  <main id="main" class="reading">
+      <a class="text-link back" href="../index.html#writing">Back to writing</a>
+    <article>
+      {metadata(post)}
+      <h1>{escape(post["title"])}</h1>
+      <p class="article-summary">{escape(post["summary"])}</p>
+      <div class="article-body">{post["html"]}</div>
+    </article>
+  </main>"""
+        target = posts_folder / f'{post["slug"]}.html'
+        target.write_text(page(site, main, f'{post["title"]} | {site["name"]}', post["summary"], "../"), encoding="utf-8")
+        generated.add(target)
+
+    for stale in set(posts_folder.glob("*.html")) - generated:
+        stale.unlink()
+
+    affiliation = escape(site.get("affiliation", ""))
+    interests = escape(site.get("interests", ""))
+    writing = posts + [
+        {**entry, "sample": False, "date": date.fromisoformat(entry["date"])}
+        for entry in site.get("external_writing", [])
+    ]
+    writing.sort(key=lambda post: post["date"], reverse=True)
+    main = HOME.substitute(
+        name=escape(site["name"]), about=inline(site["about"]),
+        affiliation=f'<p class="affiliation">{affiliation}</p>' if affiliation else "",
+        interests=f'<p class="interests"><strong>Research interests</strong> {interests}</p>' if interests else "",
+        profile_links=profile_links(site), portrait=portrait(site),
+        news_section=news_section(site.get("news", [])),
+        publications="".join(map(publication_row, site.get("publications", []))),
+        posts="".join(map(post_row, writing)) or "<p>Posts will appear here as they’re published.</p>",
+    )
+    description = site.get("intro") or f'{site["name"]} — research projects and writing.'
+    (OUTPUT / "index.html").write_text(page(site, main, site["name"], description), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    build()
