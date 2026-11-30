@@ -12,7 +12,11 @@
     const dark = choice ? choice === 'dark' : preference.matches;
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     const button = document.querySelector('.theme-toggle');
-    if (button) button.textContent = dark ? 'Light mode' : 'Dark mode';
+    if (button) {
+      const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    }
   }
 
   applyTheme();

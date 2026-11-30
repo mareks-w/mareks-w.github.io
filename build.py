@@ -109,12 +109,13 @@ def link_row(links):
 
 
 def publication_row(paper):
+    links = link_row(paper.get("links", {}))
+    link_html = f'\n      <div class="item-links">{links}</div>' if links else ""
     return f"""
     <article class="publication">
       <h3>{escape(paper["title"])}</h3>
       <p>{escape(paper["authors"])}</p>
-      <p class="meta">{escape(paper["venue"])}</p>
-      <div class="item-links">{link_row(paper["links"])}</div>
+      <p class="meta">{escape(paper["venue"])}</p>{link_html}
     </article>"""
 
 
@@ -149,16 +150,37 @@ def portrait(site):
     return f'\n    <img class="portrait" src="assets/{photo}" alt="Portrait of {escape(site["name"])}" width="140" height="157">'
 
 
+PROFILE_ICONS = {
+    "Email": '<path fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" d="M1.5 3.5h13v9h-13zm0 .5L8 8.5 14.5 4"/>',
+    "GitHub": '<path d="M8 0a8 8 0 0 0-2.53 15.59c.4.075.55-.17.55-.38l-.01-1.5c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.16-.89-1.16-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.71 1.22 1.87.86 2.33.66.07-.52.28-.86.51-1.06-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.13 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.93.08 2.13.51.56.82 1.28.82 2.15 0 3.07-1.88 3.74-3.67 3.94.29.25.55.74.55 1.49v2.31c0 .21.14.46.55.38A8 8 0 0 0 8 0Z"/>',
+    "LinkedIn": '<path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85Zm4.74 12.24V6.17H2.34v7.22ZM3.54 5.18c.84 0 1.36-.56 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.83 0-1.37.54-1.37 1.25 0 .69.52 1.25 1.33 1.25Zm4.89 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.24-.88.88 0 1.23.67 1.23 1.64v3.86h2.4V9.25c0-2.22-1.19-3.25-2.77-3.25-1.28 0-1.86.71-2.18 1.2h.02V6.17H6.04c.03.68 0 7.22 0 7.22Z"/>',
+    "Twitter": '<path d="M5.03 14.87c6.03 0 9.33-5 9.33-9.33 0-.14 0-.28-.01-.42A6.67 6.67 0 0 0 16 3.42a6.57 6.57 0 0 1-1.88.52 3.28 3.28 0 0 0 1.44-1.81 6.55 6.55 0 0 1-2.08.8 3.28 3.28 0 0 0-5.59 2.99A9.3 9.3 0 0 1 1.13 2.5a3.28 3.28 0 0 0 1.02 4.38A3.26 3.26 0 0 1 .67 6.47v.04a3.28 3.28 0 0 0 2.63 3.22 3.28 3.28 0 0 1-1.48.06 3.28 3.28 0 0 0 3.06 2.28A6.58 6.58 0 0 1 0 13.43a9.27 9.27 0 0 0 5.03 1.44Z"/>',
+}
+
+
 def profile_links(site):
-    email = f'<a href="mailto:{escape(site["email"])}">Email</a>' if site.get("email") else ""
-    items = email + link_row(site.get("links", {}))
-    return f'<div class="profile-links">{items}</div>' if items else ""
+    links = {label: web_url(url) for label, url in site.get("links", {}).items() if url}
+    if site.get("email"):
+        links = {"Email": f'mailto:{escape(site["email"])}', **links}
+    items = []
+    for label, url in links.items():
+        if label in PROFILE_ICONS:
+            icon = f'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">{PROFILE_ICONS[label]}</svg>'
+            items.append(f'<a class="icon-button" href="{url}" aria-label="{label}" title="{label}">{icon}</a>')
+        else:
+            items.append(f'<a href="{url}">{escape(label)}</a>')
+    return f'<div class="profile-links">{"".join(items)}</div>' if items else ""
 
 
 def page(site, main, title, description, root=""):
     home = f"{root}index.html" if root else ""
     cv = site.get("cv")
-    cv_url = web_url(cv) if cv else ""
+    if cv and re.fullmatch(r"[A-Za-z0-9_-]+\.pdf", cv):
+        if not (OUTPUT / cv).is_file():
+            raise ValueError(f"Put {cv!r} in {OUTPUT.name} before building")
+        cv_url = f"{root}{cv}"
+    else:
+        cv_url = web_url(cv) if cv else ""
     return LAYOUT.substitute(
         name=escape(site["name"]), main=main, root=root, home=home,
         news_nav=f'\n      <a href="{home}#news">News</a>' if site.get("news") else "",

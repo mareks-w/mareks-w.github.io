@@ -1,14 +1,14 @@
 {
   "name": "Mareks Woodside",
   "affiliation": "Undergraduate at Carnegie Mellon University",
-  "about": "I work with Lawrence Jang in Ruslan Salakhutdinov’s lab on evaluating AI agents that use computers and phones.",
+  "about": "I work with Lawrence Jang in Ruslan Salakhutdinov’s lab, where I study how to evaluate AI agents.",
   "photo": "profile.jpg",
-  "email": "",
-  "cv": "",
+  "email": "mwoodsid@andrew.cmu.edu",
+  "cv": "mareks-woodside-cv.pdf",
   "links": {
     "GitHub": "https://github.com/mareks-w",
     "LinkedIn": "https://www.linkedin.com/in/mareks8/",
-    "X": "https://x.com/mareks_woodside",
+    "Twitter": "https://x.com/mareks_woodside",
     "Google Scholar": ""
   },
   "news": [
@@ -22,6 +22,12 @@
     }
   ],
   "publications": [
+    {
+      "title": "AIM: Adversarial Interface Manipulation",
+      "authors": "Mareks Woodside, Lawrence Keunho Jang, and Ruslan Salakhutdinov",
+      "venue": "Meta Agents Workshop, NeurIPS 2026 · Accepted",
+      "links": {"Workshop": "https://meta-agents-workshop.github.io/"}
+    },
     {
       "title": "iOSWorld: A Realistic iOS Environment for Benchmarking Phone Agents with Personalized User Identity and Memory",
       "authors": "Lawrence Keunho Jang, Mareks Woodside, Geronimo Carom, Andrew Keunwoo Jang, Jing Yu Koh, and Ruslan Salakhutdinov",
