@@ -173,7 +173,7 @@ def profile_links(site):
     return f'<div class="profile-links">{"".join(items)}</div>' if items else ""
 
 
-def page(site, main, title, description, root="", research_current=False):
+def page(site, main, title, description, root="", noindex=False):
     home = f"{root}index.html" if root else ""
     cv = site.get("cv")
     if cv and re.fullmatch(r"[A-Za-z0-9_-]+\.pdf", cv):
@@ -185,7 +185,7 @@ def page(site, main, title, description, root="", research_current=False):
     return LAYOUT.substitute(
         name=escape(site["name"]), main=main, root=root, home=home,
         news_nav=f'\n      <a href="{home}#news">News</a>' if site.get("news") else "",
-        research_current=' aria-current="page"' if research_current else "",
+        robots_meta='\n  <meta name="robots" content="noindex">' if noindex else "",
         cv_nav=f'\n      <a href="{cv_url}">CV</a>' if cv_url else "",
         title=escape(title), description=escape(description),
     )
@@ -239,13 +239,13 @@ def build():
     main = RESEARCH.substitute(
         name=escape(site["name"]), title=escape(research["title"]),
         intro=escape(research["intro"]), email=escape(site["email"]),
-        body=markdown((CONTENT / "research.md").read_text(encoding="utf-8")),
+        body=(CONTENT / "research.html").read_text(encoding="utf-8"),
     )
     research_folder = OUTPUT / "research"
     research_folder.mkdir(exist_ok=True)
     (research_folder / "index.html").write_text(
         page(site, main, f'{research["title"]} | {site["name"]}', research["intro"],
-             root="../", research_current=True),
+             root="../", noindex=True),
         encoding="utf-8",
     )
 
