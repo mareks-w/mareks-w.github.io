@@ -216,6 +216,7 @@ def build():
 
     affiliation = escape(site.get("affiliation", ""))
     interests = escape(site.get("interests", ""))
+    phd_outreach = inline(site.get("phd_outreach", ""))
     writing = posts + [
         {**entry, "sample": False, "date": date.fromisoformat(entry["date"])}
         for entry in site.get("external_writing", [])
@@ -225,6 +226,7 @@ def build():
         name=escape(site["name"]), about=inline(site["about"]),
         affiliation=f'<p class="affiliation">{affiliation}</p>' if affiliation else "",
         interests=f'<p class="interests"><strong>Research interests</strong> {interests}</p>' if interests else "",
+        phd_outreach=f'\n      <p class="bio">{phd_outreach}</p>' if phd_outreach else "",
         profile_links=profile_links(site), portrait=portrait(site),
         news_section=news_section(site.get("news", [])),
         publications="".join(map(publication_row, site.get("publications", []))),

@@ -1,7 +1,8 @@
 {
   "name": "Mareks Woodside",
   "affiliation": "Undergraduate at Carnegie Mellon University",
-  "about": "I work in Professor Ruslan Salakhutdinov’s lab, where I build benchmarks to study how web and phone agents handle long, multi-step tasks and where they lose track of what users asked them to do. I want to build general-purpose agents that can carry what they learn to unfamiliar apps and devices, act in real time on what they see on screen, and anticipate the consequences of their actions so they stay aligned with what users intend.",
+  "about": "I work in Professor Ruslan Salakhutdinov’s lab, where I develop ways to evaluate how agents carry out long, multi-step tasks and whether their actions match what users intend. My long-term goal is to build general-purpose agents that people can rely on across the software and devices they use. I’m interested in building **robust, generalizable agents** that carry what they learn to unfamiliar applications and environments. I also want to advance **agentic alignment** so agents follow their users’ intent and account for the consequences of their actions, and build **real-time multimodal agents** that act on continuous visual input.",
+  "phd_outreach": "I’m applying to PhD programs for Fall 2027 and would love to connect and talk about research. Feel free to reach out using the links below.",
   "photo": "profile.jpg",
   "email": "mwoodsid@andrew.cmu.edu",
   "cv": "mareks-woodside-cv.pdf",
@@ -27,8 +28,7 @@
       "authors": "Mareks Woodside, Lawrence Keunho Jang, and Ruslan Salakhutdinov",
       "venue": "Meta Agents Workshop, NeurIPS 2026 · Accepted",
       "links": {
-        "Paper": "https://neurips.cc/virtual/2026/169836",
-        "Workshop": "https://meta-agents-workshop.github.io/"
+        "Paper (OpenReview)": "https://openreview.net/forum?id=XZn41SvO8s"
       }
     },
     {
