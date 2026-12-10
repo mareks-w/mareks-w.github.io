@@ -1,14 +1,10 @@
 {
   "name": "Mareks Woodside",
   "affiliation": "Undergraduate at Carnegie Mellon University",
-  "about": "I want to build general-purpose AI agents that can carry out long, multi-step tasks across unfamiliar apps and devices while staying aligned with what their users intend. I’m especially interested in how agents can act on a live view of an interface and anticipate the side effects of their actions. I currently work in Professor Ruslan Salakhutdinov’s lab.",
+  "about": "I work in Professor Ruslan Salakhutdinov’s lab, where I build benchmarks to study how web and phone agents handle long, multi-step tasks and where they lose track of what users asked them to do. I want to build general-purpose agents that can carry what they learn to unfamiliar apps and devices, act in real time on what they see on screen, and anticipate the consequences of their actions so they stay aligned with what users intend.",
   "photo": "profile.jpg",
   "email": "mwoodsid@andrew.cmu.edu",
   "cv": "mareks-woodside-cv.pdf",
-  "research": {
-    "title": "Statement of Purpose",
-    "intro": "PhD applicant, Fall 2027"
-  },
   "links": {
     "GitHub": "https://github.com/mareks-w",
     "LinkedIn": "https://www.linkedin.com/in/mareks8/",
@@ -30,7 +26,10 @@
       "title": "AIM: Adversarial Interface Manipulation",
       "authors": "Mareks Woodside, Lawrence Keunho Jang, and Ruslan Salakhutdinov",
       "venue": "Meta Agents Workshop, NeurIPS 2026 · Accepted",
-      "links": {"Workshop": "https://meta-agents-workshop.github.io/"}
+      "links": {
+        "Paper": "https://neurips.cc/virtual/2026/169836",
+        "Workshop": "https://meta-agents-workshop.github.io/"
+      }
     },
     {
       "title": "iOSWorld: A Realistic iOS Environment for Benchmarking Phone Agents with Personalized User Identity and Memory",
@@ -40,6 +39,15 @@
         "Paper": "https://proceedings.colm.cc/paper_files/paper/2026/file/3d8f7945cd7f4446cb05a390d4c00558-Paper-Conference.pdf",
         "arXiv": "https://arxiv.org/abs/2606.09764",
         "Project": "https://iosworld.io/"
+      }
+    },
+    {
+      "title": "Odysseys2: A Web Agent Benchmark Based on Real User Requests",
+      "authors": "Lawrence Keunho Jang, Alexander Yue, Magnus Müller, Gregor Zunic, Andrew Keunwoo Jang, Younghan Park, Mareks Woodside, Daniel Fried, Jing Yu Koh, and Ruslan Salakhutdinov",
+      "venue": "Carnegie Mellon University and Browser Use · October 2026",
+      "links": {
+        "Benchmark": "https://odysseysbench.com/v2/",
+        "Write-up": "https://browser-use.com/posts/odysseys2-long-horizon-web-agent-benchmark"
       }
     }
   ],

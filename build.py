@@ -13,7 +13,6 @@ CONTENT = ROOT / "content"
 OUTPUT = ROOT / "docs"
 LAYOUT = Template((ROOT / "templates/layout.html").read_text(encoding="utf-8"))
 HOME = Template((ROOT / "templates/home.html").read_text(encoding="utf-8"))
-RESEARCH = Template((ROOT / "templates/research.html").read_text(encoding="utf-8"))
 
 INLINE = re.compile(r"`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\(([^\s)]+)\)")
 
@@ -173,7 +172,7 @@ def profile_links(site):
     return f'<div class="profile-links">{"".join(items)}</div>' if items else ""
 
 
-def page(site, main, title, description, root="", noindex=False):
+def page(site, main, title, description, root=""):
     home = f"{root}index.html" if root else ""
     cv = site.get("cv")
     if cv and re.fullmatch(r"[A-Za-z0-9_-]+\.pdf", cv):
@@ -185,7 +184,6 @@ def page(site, main, title, description, root="", noindex=False):
     return LAYOUT.substitute(
         name=escape(site["name"]), main=main, root=root, home=home,
         news_nav=f'\n      <a href="{home}#news">News</a>' if site.get("news") else "",
-        robots_meta='\n  <meta name="robots" content="noindex">' if noindex else "",
         cv_nav=f'\n      <a href="{cv_url}">CV</a>' if cv_url else "",
         title=escape(title), description=escape(description),
     )
@@ -234,20 +232,6 @@ def build():
     )
     description = site.get("intro") or f'{site["name"]} — research projects and writing.'
     (OUTPUT / "index.html").write_text(page(site, main, site["name"], description), encoding="utf-8")
-
-    research = site["research"]
-    main = RESEARCH.substitute(
-        name=escape(site["name"]), title=escape(research["title"]),
-        intro=escape(research["intro"]), email=escape(site["email"]),
-        body=(CONTENT / "research.html").read_text(encoding="utf-8"),
-    )
-    research_folder = OUTPUT / "research"
-    research_folder.mkdir(exist_ok=True)
-    (research_folder / "index.html").write_text(
-        page(site, main, f'{research["title"]} | {site["name"]}', research["intro"],
-             root="../", noindex=True),
-        encoding="utf-8",
-    )
 
 
 if __name__ == "__main__":
