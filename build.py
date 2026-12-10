@@ -110,6 +110,12 @@ def link_row(links):
 
 def publication_row(paper):
     links = link_row(paper.get("links", {}))
+    workshops = link_row(paper.get("workshops", {}))
+    if workshops:
+        links += (
+            '<details class="workshop-links"><summary>Workshops</summary>'
+            f'<div>{workshops}</div></details>'
+        )
     link_html = f'\n      <div class="item-links">{links}</div>' if links else ""
     return f"""
     <article class="publication">

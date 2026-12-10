@@ -26,9 +26,14 @@
     {
       "title": "AIM: Adversarial Interface Manipulation",
       "authors": "Mareks Woodside, Lawrence Keunho Jang, and Ruslan Salakhutdinov",
-      "venue": "Meta Agents Workshop, NeurIPS 2026 · Accepted",
+      "venue": "NeurIPS 2026 workshops",
       "links": {
         "Paper (OpenReview)": "https://openreview.net/forum?id=XZn41SvO8s"
+      },
+      "workshops": {
+        "Meta-Agents": "https://meta-agents-workshop.github.io/#poster-session-2",
+        "Agents in the Wild (AIWILD)": "https://agentwild-workshop.github.io/neurips2026/#poster-s2",
+        "AABA4ET": "https://marscod.github.io/AABA4ET.NeurIPS.2026/accepted-papers.html"
       }
     },
     {
