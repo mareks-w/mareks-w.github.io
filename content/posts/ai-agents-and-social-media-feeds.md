@@ -32,3 +32,5 @@ When I replayed the recorded actions with different ranking rules, feed changes 
 PixShare used synthetic captions and comments, and each account started with just 12 interactions. I also used the same model to browse and judge the runs. I’d like to repeat the experiment with longer histories and multiple models, and let the agent browse live under each ranker. Changing the ranking rules can change what the agent sees next and what it chooses to open.
 
 An agent looking up dinner ideas leaves the platform with a record of someone browsing recipes. If agents are going to browse on our behalf, I want them to be able to answer a one-off question while keeping the recommendations we spent years shaping.
+
+*This post was adapted from a small class project.*
