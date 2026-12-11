@@ -1,7 +1,7 @@
 {
   "name": "Mareks Woodside",
   "affiliation": "Undergraduate at Carnegie Mellon University",
-  "about": "I study **agentic alignment** in Professor Ruslan Salakhutdinov’s lab, where I develop ways to evaluate whether agents follow their users’ intent and account for the consequences of their actions while carrying out long, multi-step tasks. I also want to build **robust, generalizable agents** that carry what they learn to unfamiliar applications and environments, and **real-time multimodal agents** that act on continuous visual input across devices.",
+  "about": "I work in Professor Ruslan Salakhutdinov’s lab, where I develop ways to evaluate how agents carry out long, multi-step tasks and whether their actions match what users intend. I’m interested in **agentic alignment**, especially how agents can account for the consequences of their actions. I also want to build **robust, generalizable agents** that carry what they learn to unfamiliar applications and environments, and **real-time multimodal agents** that act on continuous visual input.",
   "phd_outreach": "I’m applying to PhD programs for Fall 2027 and would love to connect and talk about research. Feel free to reach out using the links below.",
   "photo": "profile.jpg",
   "email": "mwoodsid@andrew.cmu.edu",
